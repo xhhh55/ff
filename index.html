@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMMY FIT — كوتش أحمد جمال</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+:root {
+  --gold:        #C9A84C;
+  --gold-lt:     #F2D27A;
+  --gold-dk:     #7A5F20;
+  --gold-glow:   rgba(201,168,76,0.18);
+  --gold-line:   rgba(201,168,76,0.25);
+  --black:       #060606;
+  --dark1:       #0D0D0D;
+  --dark2:       #141414;
+  --dark3:       #1B1B1B;
+  --dark4:       #232323;
+  --offwhite:    #F0EBE0;
+  --muted:       rgba(240,235,224,0.45);
+  --muted2:      rgba(240,235,224,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--black);
+  color:var(--offwhite);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ═══════════════════════════════════════
+   CUSTOM CURSOR
+═══════════════════════════════════════ */
+.cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,opacity .2s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid var(--gold-line);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all .12s ease;
+}
+
+/* ═══════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════ */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ═══════════════════════════════════════
+   NOISE OVERLAY
+═══════════════════════════════════════ */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9990;opacity:.5;
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  padding:24px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:all .4s;
+}
+nav.scrolled{
+  padding:14px 60px;
+  background:rgba(6,6,6,.94);
+  border-bottom:1px solid var(--gold-line);
+  backdrop-filter:blur(16px);
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;letter-spacing:5px;
+  color:var(--offwhite);text-decoration:none;
+  display:flex;align-items:baseline;gap:2px;
+}
+.logo-accent{color:var(--gold)}
+.logo-dot{
+  width:6px;height:6px;background:var(--gold);
+  border-radius:50%;display:inline-block;
+  margin:0 2px 6px;
+}
+.nav-right{display:flex;align-items:center;gap:40px}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:13px;font-weight:600;letter-spacing:1.5px;
+  transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;right:0;
+  width:0;height:1px;background:var(--gold);
+  transition:width .3s;
+}
+.nav-links a:hover{color:var(--offwhite)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:transparent;
+  border:1px solid var(--gold-line);
+  color:var(--gold);
+  padding:10px 26px;border-radius:3px;
+  font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  cursor:pointer;letter-spacing:1px;
+  transition:all .3s;text-decoration:none;
+}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  min-height:100vh;position:relative;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;overflow:hidden;
+}
+
+/* Background elements */
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,168,76,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201,168,76,.04) 0%,transparent 60%);
+}
+.hero-lines{
+  position:absolute;inset:0;overflow:hidden;
+}
+.hero-lines::before{
+  content:'';position:absolute;
+  top:-200px;right:-100px;
+  width:700px;height:700px;
+  border:1px solid var(--gold-line);
+  border-radius:50%;transform:rotate(15deg);
+  animation:rotateRing 40s linear infinite;
+}
+.hero-lines::after{
+  content:'';position:absolute;
+  top:-100px;right:-200px;
+  width:900px;height:900px;
+  border:1px solid rgba(201,168,76,.08);
+  border-radius:50%;
+  animation:rotateRing 60s linear infinite reverse;
+}
+@keyframes rotateRing{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+/* Grid texture */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--gold-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--gold-line) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 60% at 70% 50%,black 0%,transparent 100%);
+  mask-image:radial-gradient(ellipse 60% 60% at 70% 50%,black 0%,transparent 100%);
+  opacity:.35;
+}
+
+.hero-left{
+  padding:140px 60px 80px 60px;
+  position:relative;z-index:2;
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:28px;
+  opacity:0;animation:slideUp .8s .2s ease forwards;
+}
+.eyebrow-line{width:40px;height:1px;background:var(--gold)}
+.eyebrow-text{
+  font-size:11px;font-weight:700;
+  letter-spacing:4px;color:var(--gold);
+  text-transform:uppercase;
+}
+
+.hero-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(60px,8vw,110px);
+  line-height:.95;letter-spacing:2px;
+  margin-bottom:10px;
+  opacity:0;animation:slideUp .8s .35s ease forwards;
+}
+.hero-name .line1{display:block;color:var(--offwhite)}
+.hero-name .line2{
+  display:block;color:var(--gold);
+  text-shadow:0 0 60px rgba(201,168,76,.3);
+}
+
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,2vw,24px);
+  font-weight:400;font-style:italic;
+  color:var(--muted);
+  line-height:1.6;margin-bottom:40px;
+  opacity:0;animation:slideUp .8s .5s ease forwards;
+}
+
+.hero-divider{
+  width:60px;height:1px;
+  background:linear-gradient(to left,transparent,var(--gold));
+  margin-bottom:28px;
+  opacity:0;animation:slideUp .8s .55s ease forwards;
+}
+
+.hero-desc{
+  font-size:15px;color:var(--muted);
+  line-height:1.9;max-width:420px;
+  margin-bottom:48px;
+  opacity:0;animation:slideUp .8s .65s ease forwards;
+}
+
+.hero-btns{
+  display:flex;gap:16px;flex-wrap:wrap;
+  opacity:0;animation:slideUp .8s .8s ease forwards;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  color:var(--black);padding:16px 40px;
+  border-radius:3px;font-family:'Cairo',sans-serif;
+  font-size:15px;font-weight:700;
+  cursor:pointer;border:none;
+  text-decoration:none;display:inline-block;
+  letter-spacing:.5px;
+  box-shadow:0 8px 40px rgba(201,168,76,.25);
+  transition:all .3s;
+}
+.btn-gold:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 50px rgba(201,168,76,.4);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--offwhite);
+  padding:15px 40px;border-radius:3px;
+  font-family:'Cairo',sans-serif;
+  font-size:15px;font-weight:600;
+  cursor:pointer;
+  border:1px solid rgba(240,235,224,.2);
+  text-decoration:none;display:inline-block;
+  transition:all .3s;
+}
+.btn-ghost:hover{
+  border-color:var(--gold);color:var(--gold);
+  transform:translateY(-4px);
+}
+
+/* HERO RIGHT — visual panel */
+.hero-right{
+  position:relative;z-index:2;
+  height:100vh;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-visual-wrap{
+  position:relative;
+  width:400px;height:520px;
+}
+.hero-photo-frame{
+  width:340px;height:460px;
+  border:1px solid var(--gold-line);
+  border-radius:4px;
+  background:linear-gradient(160deg,#1a1a1a,#0d0d0d);
+  display:flex;align-items:center;justify-content:center;
+  font-size:100px;
+  position:relative;overflow:hidden;
+  margin:auto;
+  animation:fadeIn 1.2s .4s ease both;
+}
+.hero-photo-frame::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,6,6,.8) 0%,transparent 50%);
+  z-index:1;
+}
+.hero-photo-frame::after{
+  content:'';
+  position:absolute;top:0;right:0;
+  width:100%;height:3px;
+  background:linear-gradient(to left,transparent,var(--gold),transparent);
+}
+.frame-tag{
+  position:absolute;bottom:24px;right:0;left:0;
+  z-index:2;text-align:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;letter-spacing:4px;color:var(--gold);
+}
+
+/* Floating stat cards */
+.float-card{
+  position:absolute;
+  background:rgba(13,13,13,.92);
+  border:1px solid var(--gold-line);
+  border-radius:6px;padding:14px 20px;
+  backdrop-filter:blur(10px);
+  animation:floatUp 3s ease-in-out infinite;
+}
+.float-card.fc1{top:40px;left:-20px;animation-delay:0s}
+.float-card.fc2{bottom:60px;right:-30px;animation-delay:1.5s}
+.fc-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;color:var(--gold);line-height:1;
+}
+.fc-label{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:3px}
+
+.corner-accent{
+  position:absolute;
+  width:20px;height:20px;
+  border-color:var(--gold);border-style:solid;
+}
+.ca-tl{top:0;left:0;border-width:2px 0 0 2px}
+.ca-br{bottom:0;right:0;border-width:0 2px 2px 0}
+
+@keyframes floatUp{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+
+/* HERO BOTTOM BAR */
+.hero-bottom{
+  position:absolute;bottom:40px;left:60px;right:60px;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:3;
+  opacity:0;animation:slideUp .8s 1s ease forwards;
+}
+.scroll-hint{
+  display:flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:3px;color:var(--muted);
+  text-transform:uppercase;
+}
+.scroll-line{
+  width:40px;height:1px;background:var(--gold-line);
+  position:relative;overflow:hidden;
+}
+.scroll-line::after{
+  content:'';position:absolute;
+  top:0;right:0;width:16px;height:1px;
+  background:var(--gold);
+  animation:scrollAnim 2s ease infinite;
+}
+@keyframes scrollAnim{
+  from{transform:translateX(40px)}
+  to{transform:translateX(-40px)}
+}
+.social-hint{
+  display:flex;align-items:center;gap:16px;
+  font-size:11px;color:var(--muted);letter-spacing:2px;
+}
+.s-link{
+  color:var(--muted);text-decoration:none;
+  font-size:13px;transition:color .3s;
+}
+.s-link:hover{color:var(--gold)}
+
+/* ═══════════════════════════════════════
+   MARQUEE STRIP
+═══════════════════════════════════════ */
+.marquee-strip{
+  background:var(--gold);
+  padding:15px 0;overflow:hidden;
+  border-top:1px solid var(--gold-dk);
+  border-bottom:1px solid var(--gold-dk);
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:marquee 18s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:30px;
+  padding:0 40px;white-space:nowrap;
+}
+.marquee-item span{
+  font-size:12px;font-weight:700;
+  letter-spacing:3px;color:var(--black);
+  text-transform:uppercase;
+}
+.marquee-star{
+  width:6px;height:6px;background:var(--black);
+  border-radius:50%;flex-shrink:0;
+}
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* ═══════════════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════════════ */
+.about{
+  background:var(--dark1);
+  padding:120px 60px;
+  position:relative;overflow:hidden;
+}
+.about::before{
+  content:'AHMED';
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:280px;color:rgba(201,168,76,.025);
+  bottom:-30px;left:-20px;line-height:1;
+  pointer-events:none;letter-spacing:10px;
+}
+.about-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:100px;align-items:center;
+  position:relative;z-index:1;
+}
+.about-img-wrap{position:relative}
+.about-img-main{
+  width:100%;aspect-ratio:3/4;
+  background:linear-gradient(160deg,#202020,#111);
+  border:1px solid var(--gold-line);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:90px;position:relative;overflow:hidden;
+}
+.about-img-main::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(to top,var(--dark1),transparent);
+}
+.about-img-side{
+  position:absolute;
+  bottom:-30px;left:-30px;
+  width:160px;height:200px;
+  background:linear-gradient(135deg,#1a1a1a,#0d0d0d);
+  border:1px solid var(--gold-line);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:50px;
+}
+.about-accent-line{
+  position:absolute;top:30px;right:-15px;
+  width:2px;height:80px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+}
+
+.section-tag{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+}
+.tag-line{width:32px;height:1px;background:var(--gold)}
+.tag-text{
+  font-size:11px;font-weight:700;letter-spacing:4px;
+  color:var(--gold);text-transform:uppercase;
+}
+.section-title{
+  font-size:clamp(36px,4vw,58px);
+  font-weight:900;line-height:1.1;
+  margin-bottom:8px;
+}
+.section-title .gold{color:var(--gold)}
+.section-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-style:italic;
+  color:var(--muted);margin-bottom:28px;
+}
+.gold-rule{
+  width:50px;height:1px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  margin-bottom:28px;
+}
+.about-text{
+  font-size:15px;color:var(--muted);
+  line-height:2;margin-bottom:36px;
+}
+.cert-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-bottom:36px;
+}
+.cert-item{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(201,168,76,.06);
+  border:1px solid var(--gold-line);
+  border-radius:6px;padding:12px 16px;
+  transition:all .3s;
+}
+.cert-item:hover{
+  background:rgba(201,168,76,.1);
+  border-color:rgba(201,168,76,.4);
+}
+.cert-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;
+}
+.cert-name{font-size:12px;font-weight:600;color:var(--offwhite)}
+
+/* ═══════════════════════════════════════
+   PROGRAMS SECTION
+═══════════════════════════════════════ */
+.programs{
+  background:var(--black);
+  padding:120px 60px;
+}
+.section-header{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;margin-bottom:70px;
+}
+.programs-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;border:1px solid var(--gold-line);
+  border-radius:6px;overflow:hidden;
+}
+.prog-card{
+  background:var(--dark2);
+  padding:40px 32px;
+  position:relative;overflow:hidden;
+  transition:background .4s;
+  cursor:pointer;
+}
+.prog-card:hover{background:var(--dark3)}
+.prog-card::before{
+  content:'';
+  position:absolute;top:0;right:0;left:0;height:2px;
+  background:transparent;
+  transition:background .4s;
+}
+.prog-card:hover::before,
+.prog-card.featured::before{background:var(--gold)}
+.prog-card.featured{background:var(--dark3)}
+
+.prog-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:64px;color:rgba(201,168,76,.08);
+  line-height:1;margin-bottom:16px;
+  transition:color .4s;
+}
+.prog-card:hover .prog-num{color:rgba(201,168,76,.15)}
+.prog-card.featured .prog-num{color:rgba(201,168,76,.2)}
+
+.prog-icon{font-size:28px;margin-bottom:18px;display:block}
+.prog-title{
+  font-size:19px;font-weight:800;
+  margin-bottom:10px;color:var(--offwhite);
+}
+.prog-desc{
+  font-size:13px;color:var(--muted);
+  line-height:1.8;margin-bottom:24px;
+}
+.prog-features{
+  list-style:none;margin-bottom:28px;
+}
+.prog-features li{
+  font-size:12px;color:var(--muted);
+  padding:5px 0;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid rgba(201,168,76,.06);
+}
+.prog-features li:last-child{border-bottom:none}
+.pf-dot{
+  width:4px;height:4px;background:var(--gold);
+  border-radius:50%;flex-shrink:0;
+}
+.prog-price{
+  display:flex;align-items:baseline;
+  gap:8px;margin-bottom:18px;
+}
+.prog-price-old{
+  font-size:13px;color:var(--muted2);
+  text-decoration:line-through;
+}
+.prog-price-new{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:38px;color:var(--gold);line-height:1;
+}
+.prog-price-cur{font-size:13px;color:var(--muted)}
+.prog-btn{
+  width:100%;padding:13px;
+  background:transparent;
+  border:1px solid var(--gold-line);
+  border-radius:3px;
+  color:var(--gold);
+  font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  cursor:pointer;letter-spacing:1px;
+  transition:all .3s;
+}
+.prog-btn:hover,
+.prog-card.featured .prog-btn{
+  background:var(--gold);color:var(--black);
+}
+.featured-badge{
+  position:absolute;top:18px;left:18px;
+  background:var(--gold);color:var(--black);
+  font-size:10px;font-weight:800;
+  letter-spacing:2px;padding:4px 10px;
+  border-radius:2px;text-transform:uppercase;
+}
+
+/* ═══════════════════════════════════════
+   RESULTS
+═══════════════════════════════════════ */
+.results{
+  background:var(--dark1);
+  padding:120px 60px;
+  position:relative;
+}
+.results-intro{
+  max-width:600px;margin:0 auto 80px;
+  text-align:center;
+}
+.results-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.result-card{
+  background:var(--dark2);
+  border:1px solid rgba(201,168,76,.1);
+  border-radius:6px;overflow:hidden;
+  transition:all .4s;
+  cursor:pointer;
+}
+.result-card:hover{
+  border-color:var(--gold);
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 30px var(--gold-glow);
+}
+.result-img{
+  height:200px;
+  background:linear-gradient(135deg,#1c1c1c,#111);
+  display:flex;align-items:center;justify-content:center;
+  font-size:55px;position:relative;
+}
+.result-img::after{
+  content:'قبل / بعد';
+  position:absolute;bottom:10px;right:10px;
+  background:var(--gold);color:var(--black);
+  font-size:9px;font-weight:800;
+  padding:4px 8px;border-radius:2px;
+  letter-spacing:1px;
+}
+.result-body{padding:18px 20px}
+.result-name{
+  font-size:14px;font-weight:700;
+  color:var(--offwhite);margin-bottom:4px;
+}
+.result-detail{
+  font-size:12px;color:var(--gold);
+  font-weight:600;
+}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+.testimonials{
+  background:var(--black);
+  padding:120px 60px;
+}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:70px;
+}
+.testi-card{
+  background:var(--dark2);
+  border:1px solid rgba(201,168,76,.08);
+  border-radius:6px;padding:36px;
+  position:relative;transition:all .3s;
+}
+.testi-card:hover{
+  border-color:var(--gold-line);
+  transform:translateY(-4px);
+}
+.testi-quote{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:72px;color:rgba(201,168,76,.1);
+  line-height:.8;position:absolute;
+  top:20px;left:24px;
+}
+.testi-stars{
+  color:var(--gold);font-size:14px;
+  letter-spacing:4px;margin-bottom:18px;
+}
+.testi-text{
+  font-size:14px;color:var(--muted);
+  line-height:1.9;margin-bottom:28px;
+}
+.testi-author{
+  display:flex;align-items:center;gap:14px;
+}
+.testi-avatar{
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dk));
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;color:var(--black);
+  flex-shrink:0;
+}
+.testi-info strong{font-size:14px;color:var(--offwhite);display:block}
+.testi-info span{font-size:12px;color:var(--muted)}
+
+/* ═══════════════════════════════════════
+   BOOKS SECTION
+═══════════════════════════════════════ */
+.books{
+  background:var(--dark1);
+  padding:120px 60px;
+}
+.books-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:28px;margin-top:70px;
+}
+.book-card{
+  background:var(--dark2);
+  border:1px solid var(--gold-line);
+  border-radius:6px;padding:40px;
+  display:flex;gap:32px;align-items:center;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.book-card::before{
+  content:'';position:absolute;
+  top:0;right:0;left:0;height:1px;
+  background:linear-gradient(to left,transparent,var(--gold),transparent);
+}
+.book-card:hover{
+  border-color:rgba(201,168,76,.4);
+  transform:translateY(-5px);
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.book-cover{
+  width:90px;height:120px;
+  border-radius:4px;flex-shrink:0;
+  display:flex;align-items:center;
+  justify-content:center;font-size:36px;
+  position:relative;overflow:hidden;
+}
+.book-cover-1{
+  background:linear-gradient(160deg,#0d2010,#1a3a1a);
+  border:1px solid rgba(80,160,80,.3);
+}
+.book-cover-2{
+  background:linear-gradient(160deg,#100d20,#1a1a3a);
+  border:1px solid rgba(80,80,200,.3);
+}
+.book-info h3{
+  font-size:19px;font-weight:800;
+  color:var(--offwhite);margin-bottom:8px;
+}
+.book-info p{
+  font-size:13px;color:var(--muted);
+  line-height:1.8;margin-bottom:20px;
+}
+.book-price-row{
+  display:flex;align-items:baseline;gap:10px;
+  margin-bottom:18px;
+}
+.book-price-old{font-size:13px;color:var(--muted2);text-decoration:line-through}
+.book-price-new{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:30px;color:var(--gold);
+}
+
+/* ═══════════════════════════════════════
+   CTA SECTION
+═══════════════════════════════════════ */
+.cta-section{
+  background:var(--dark2);
+  padding:140px 60px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at center,rgba(201,168,76,.08) 0%,transparent 70%);
+}
+.cta-section::after{
+  content:'JMMY FIT';
+  position:absolute;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:220px;color:rgba(201,168,76,.02);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;letter-spacing:20px;white-space:nowrap;
+}
+.cta-eyebrow{
+  display:inline-flex;align-items:center;gap:14px;
+  margin-bottom:24px;position:relative;z-index:1;
+}
+.cta-eyebrow::before,
+.cta-eyebrow::after{
+  content:'';width:50px;height:1px;background:var(--gold);
+}
+.cta-eyebrow-text{
+  font-size:12px;letter-spacing:4px;color:var(--gold);
+  text-transform:uppercase;font-weight:700;
+}
+.cta-title{
+  font-size:clamp(40px,5vw,72px);
+  font-weight:900;line-height:1.1;
+  margin-bottom:20px;
+  position:relative;z-index:1;
+}
+.cta-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-style:italic;
+  color:var(--muted);margin-bottom:60px;
+  position:relative;z-index:1;
+}
+.cta-btns{
+  display:flex;justify-content:center;gap:20px;
+  flex-wrap:wrap;position:relative;z-index:1;
+}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:#22C55E;color:white;
+  padding:16px 40px;border-radius:3px;
+  font-family:'Cairo',sans-serif;
+  font-size:15px;font-weight:700;
+  cursor:pointer;border:none;
+  text-decoration:none;
+  box-shadow:0 8px 40px rgba(34,197,94,.25);
+  transition:all .3s;
+}
+.wa-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 50px rgba(34,197,94,.4);
+}
+.wa-icon{font-size:20px}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  background:var(--black);
+  padding:70px 60px 30px;
+  border-top:1px solid var(--gold-line);
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:60px;margin-bottom:60px;
+}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:34px;letter-spacing:5px;
+  color:var(--offwhite);text-decoration:none;
+  display:flex;align-items:baseline;gap:3px;
+  margin-bottom:18px;
+}
+.footer-logo .fa{color:var(--gold)}
+.footer-about{
+  font-size:14px;color:var(--muted);
+  line-height:1.9;max-width:300px;
+}
+.footer-socials{
+  display:flex;gap:12px;margin-top:24px;
+}
+.footer-s{
+  width:40px;height:40px;
+  border:1px solid var(--gold-line);
+  border-radius:4px;display:flex;
+  align-items:center;justify-content:center;
+  font-size:16px;cursor:pointer;
+  transition:all .3s;color:var(--muted);
+  text-decoration:none;
+}
+.footer-s:hover{
+  background:var(--gold);
+  border-color:var(--gold);color:var(--black);
+}
+.footer-col-title{
+  font-size:11px;font-weight:700;
+  letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;margin-bottom:22px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{
+  font-size:14px;color:var(--muted);
+  text-decoration:none;transition:color .3s;
+  display:flex;align-items:center;gap:8px;
+}
+.footer-links a::before{
+  content:'—';color:var(--gold-line);
+  font-size:10px;transition:color .3s;
+}
+.footer-links a:hover{color:var(--offwhite)}
+.footer-links a:hover::before{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid rgba(201,168,76,.08);
+  padding-top:28px;
+  display:flex;justify-content:space-between;
+  align-items:center;
+  font-size:12px;color:var(--muted2);
+}
+.footer-bottom span{letter-spacing:.5px}
+
+/* ═══════════════════════════════════════
+   FLOATING WHATSAPP
+═══════════════════════════════════════ */
+.float-wa{
+  position:fixed;bottom:30px;left:30px;
+  width:58px;height:58px;
+  background:#22C55E;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;cursor:pointer;z-index:900;
+  box-shadow:0 4px 24px rgba(34,197,94,.35);
+  transition:all .3s;text-decoration:none;
+}
+.float-wa:hover{
+  transform:scale(1.1) rotate(-8deg);
+  box-shadow:0 8px 40px rgba(34,197,94,.5);
+}
+
+/* ═══════════════════════════════════════
+   REVEAL ANIMATION
+═══════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(36px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.on{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════ */
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;
+}
+.hamburger span{
+  width:24px;height:1.5px;
+  background:var(--offwhite);display:block;
+  transition:all .3s;
+}
+@media(max-width:960px){
+  body{cursor:auto}
+  .cursor,.cursor-ring{display:none}
+  nav{padding:18px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .hamburger{display:flex}
+
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:120px 24px 60px}
+  .hero-right{display:none}
+  .hero-bottom{left:24px;right:24px;bottom:24px}
+  .bg-num{display:none}
+
+  section,.about,.programs,.results,.testimonials,.books,.cta-section{
+    padding:80px 24px;
+  }
+  .about-inner{grid-template-columns:1fr;gap:40px}
+  .about-img-side{display:none}
+  .section-header{flex-direction:column;gap:20px;align-items:flex-start}
+  .programs-grid{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .books-grid{grid-template-columns:1fr}
+  .book-card{flex-direction:column;text-align:center}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+  .hero-stats-row{left:24px;bottom:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/20xxxxxxxxxx" class="float-wa" target="_blank">💬</a>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    JMMY<span class="logo-accent">.</span>FIT
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about">أحمد جمال</a></li>
+      <li><a href="#programs">البرامج</a></li>
+      <li><a href="#results">النتائج</a></li>
+      <li><a href="#testimonials">آراء العملاء</a></li>
+      <li><a href="#books">الكتب</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">تواصل الآن</a>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">كوتش معتمد دولياً</span>
+    </div>
+
+    <h1 class="hero-name">
+      <span class="line1">أحمد</span>
+      <span class="line2">جمال</span>
+    </h1>
+
+    <p class="hero-tagline">
+      "مش بديكي السمكة،<br>بعلمك إزاي تصطادي"
+    </p>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-desc">
+      كوتش رياضي وتغذوي معتمد دولياً متخصص في التحول الجسدي الكامل.
+      أكثر من ٥٠٠ عميل ناجح، برامج علمية مخصصة ١٠٠٪ لكل هدف.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#programs" class="btn-gold">اكتشف البرامج</a>
+      <a href="#results" class="btn-ghost">شوف النتايج</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual-wrap">
+      <div class="corner-accent ca-tl"></div>
+      <div class="corner-accent ca-br"></div>
+      <div class="hero-photo-frame">
+        🏋️
+        <div class="frame-tag">JMMY · FIT · COACH</div>
+      </div>
+      <div class="float-card fc1">
+        <div class="fc-num">500+</div>
+        <div class="fc-label">عميل ناجح</div>
+      </div>
+      <div class="float-card fc2">
+        <div class="fc-num">98%</div>
+        <div class="fc-label">نسبة النجاح</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>اسحب للأسفل</span>
+    </div>
+    <div class="social-hint">
+      <a href="#" class="s-link">Instagram</a>
+      <span style="color:var(--gold-line)">·</span>
+      <a href="#" class="s-link">@jmmyfit</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <div class="marquee-item"><div class="marquee-star"></div><span>JMMY FIT</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>Body Recomposition</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>كوتش أحمد جمال</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>Fat Loss Expert</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>Muscle Building</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>تغذية رياضية</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>Online Coaching</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>نتائج مضمونة</span></div>
+    <!-- repeat -->
+    <div class="marquee-item"><div class="marquee-star"></div><span>JMMY FIT</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>Body Recomposition</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>كوتش أحمد جمال</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>Fat Loss Expert</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>Muscle Building</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>تغذية رياضية</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>Online Coaching</span></div>
+    <div class="marquee-item"><div class="marquee-star"></div><span>نتائج مضمونة</span></div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-main">🏆</div>
+      <div class="about-img-side">📜</div>
+      <div class="about-accent-line"></div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-tag">
+        <div class="tag-line"></div>
+        <span class="tag-text">عن الكوتش</span>
+      </div>
+      <h2 class="section-title">
+        أحمد<br>
+        <span class="gold">جمال</span>
+      </h2>
+      <p class="section-subtitle">خبرة معتمدة تقدر تثق فيها</p>
+      <div class="gold-rule"></div>
+      <p class="about-text">
+        كوتش رياضي وتغذوي متخصص في التحول الجسدي الكامل وإعادة تكوين الجسم.
+        حاصل على أعلى الشهادات الدولية في التدريب الشخصي والتغذية الرياضية،
+        مع خبرة تتجاوز ٥ سنوات وأكثر من ٥٠٠ قصة نجاح حقيقية.
+        أسلوبي مبني على العلم الحقيقي لا الوصفات الجاهزة.
+      </p>
+      <div class="cert-grid">
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div class="cert-name">Precision Nutrition PN1</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div class="cert-name">ACSM Certified Trainer</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div class="cert-name">Sports Nutrition Specialist</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <div class="cert-name">Body Recomposition Expert</div>
+        </div>
+      </div>
+      <a href="#cta" class="btn-gold">تواصل مع أحمد</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROGRAMS ═══ -->
+<section class="programs" id="programs">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-tag">
+        <div class="tag-line"></div>
+        <span class="tag-text">البرامج</span>
+      </div>
+      <h2 class="section-title">برامج <span class="gold">JMMY FIT</span></h2>
+    </div>
+    <a href="#cta" class="btn-ghost">كل البرامج ←</a>
+  </div>
+
+  <div class="programs-grid reveal">
+    <!-- Program 1 -->
+    <div class="prog-card">
+      <div class="prog-num">01</div>
+      <span class="prog-icon">⏳</span>
+      <div class="prog-title">Fit Queens — ساعة رملية</div>
+      <p class="prog-desc">تركيز على شكل الجسم الساعة الرملية من غير تكبير — مخصص للجيم</p>
+      <ul class="prog-features">
+        <li><div class="pf-dot"></div>برنامج تدريبي ١٢ أسبوع</li>
+        <li><div class="pf-dot"></div>خطة غذائية مخصصة</li>
+        <li><div class="pf-dot"></div>متابعة أسبوعية</li>
+        <li><div class="pf-dot"></div>فيديوهات شرح التمارين</li>
+      </ul>
+      <div class="prog-price">
+        <span class="prog-price-old">800 ج.م</span>
+        <span class="prog-price-new">399</span>
+        <span class="prog-price-cur">ج.م</span>
+      </div>
+      <button class="prog-btn" onclick="location.href='#cta'">احجزي الآن</button>
+    </div>
+
+    <!-- Program 2 — Featured -->
+    <div class="prog-card featured">
+      <div class="featured-badge">⭐ الأكثر طلباً</div>
+      <div class="prog-num">02</div>
+      <span class="prog-icon">🍑</span>
+      <div class="prog-title">Fit Queens — جلوتس أكتر</div>
+      <p class="prog-desc">جلوتس أكتر وفخد أمامي أقل — تركيز جزء سفلي احترافي</p>
+      <ul class="prog-features">
+        <li><div class="pf-dot"></div>برنامج تدريبي ١٢ أسبوع</li>
+        <li><div class="pf-dot"></div>خطة غذائية مخصصة</li>
+        <li><div class="pf-dot"></div>متابعة أسبوعية</li>
+        <li><div class="pf-dot"></div>فيديوهات شرح التمارين</li>
+        <li><div class="pf-dot"></div>دعم واتساب مباشر</li>
+      </ul>
+      <div class="prog-price">
+        <span class="prog-price-old">800 ج.م</span>
+        <span class="prog-price-new">399</span>
+        <span class="prog-price-cur">ج.م</span>
+      </div>
+      <button class="prog-btn" onclick="location.href='#cta'">احجزي الآن</button>
+    </div>
+
+    <!-- Program 3 -->
+    <div class="prog-card">
+      <div class="prog-num">03</div>
+      <span class="prog-icon">✨</span>
+      <div class="prog-title">Fit Queens — تناسق كامل</div>
+      <p class="prog-desc">تركيز على الزنود والفخد الداخلي مع تناسق فوق وتحت</p>
+      <ul class="prog-features">
+        <li><div class="pf-dot"></div>برنامج تدريبي ١٢ أسبوع</li>
+        <li><div class="pf-dot"></div>خطة غذائية مخصصة</li>
+        <li><div class="pf-dot"></div>متابعة أسبوعية</li>
+        <li><div class="pf-dot"></div>فيديوهات شرح التمارين</li>
+      </ul>
+      <div class="prog-price">
+        <span class="prog-price-old">800 ج.م</span>
+        <span class="prog-price-new">399</span>
+        <span class="prog-price-cur">ج.م</span>
+      </div>
+      <button class="prog-btn" onclick="location.href='#cta'">احجزي الآن</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS ═══ -->
+<section class="results" id="results">
+  <div class="results-intro reveal">
+    <div class="section-tag" style="justify-content:center;">
+      <div class="tag-line"></div>
+      <span class="tag-text">نتائج حقيقية</span>
+      <div class="tag-line"></div>
+    </div>
+    <h2 class="section-title" style="text-align:center;">
+      نتائج عملاء<br><span class="gold">JMMY FIT</span>
+    </h2>
+    <p style="font-size:14px;color:var(--muted);margin-top:16px;line-height:1.8;text-align:center;">
+      الصور واضحة في جروب مغلق على الإنستجرام — حفاظاً على خصوصية العملاء
+    </p>
+  </div>
+
+  <div class="results-grid">
+    <div class="result-card reveal">
+      <div class="result-img">💪</div>
+      <div class="result-body">
+        <div class="result-name">سارة م.</div>
+        <div class="result-detail">−١٢ كيلو خلال ٣ أشهر</div>
+      </div>
+    </div>
+    <div class="result-card reveal">
+      <div class="result-img">🔥</div>
+      <div class="result-body">
+        <div class="result-name">نور ع.</div>
+        <div class="result-detail">Body Recomposition ناجح</div>
+      </div>
+    </div>
+    <div class="result-card reveal">
+      <div class="result-img">⚡</div>
+      <div class="result-body">
+        <div class="result-name">ريم ك.</div>
+        <div class="result-detail">جلوتس + تناسق كامل</div>
+      </div>
+    </div>
+    <div class="result-card reveal">
+      <div class="result-img">🏆</div>
+      <div class="result-body">
+        <div class="result-name">لمى ص.</div>
+        <div class="result-detail">−٨ كيلو + بناء عضل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials" id="testimonials">
+  <div class="reveal" style="text-align:center;">
+    <div class="section-tag" style="justify-content:center;">
+      <div class="tag-line"></div>
+      <span class="tag-text">ماذا قالوا</span>
+      <div class="tag-line"></div>
+    </div>
+    <h2 class="section-title">
+      آراء عملاء<br><span class="gold">أحمد جمال</span>
+    </h2>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        والله تجربتي كانت أحسن تجربة في حياتي التدريبية.
+        المعرفة والتحفيز والمتابعة المستمرة من أحمد خلّت رحلتي أجمل بألف مرة.
+        شكراً من القلب يا كوتش!
+      </p>
+      <div class="testi-author">
+        <div class="testi-avatar">ج</div>
+        <div class="testi-info">
+          <strong>جنى أحمد</strong>
+          <span>عميلة JMMY FIT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        مش صدقت إن ممكن أحقق النتيجة دي من غير ما أكون في جيم طول الوقت.
+        البرنامج كان سهل التطبيق وعملي جداً.
+        النتائج بتتكلم عن نفسها!
+      </p>
+      <div class="testi-author">
+        <div class="testi-avatar">س</div>
+        <div class="testi-info">
+          <strong>سلمى ط.</strong>
+          <span>عميلة JMMY FIT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        الجهد اللي أحمد بيحطه مع كل عميلة لا يوصف.
+        حاسة إنك الوحيدة اللي شغال معاها.
+        رده السريع على كل سؤال بيفرق كتير جداً في الرحلة.
+      </p>
+      <div class="testi-author">
+        <div class="testi-avatar">ن</div>
+        <div class="testi-info">
+          <strong>نادية م.</strong>
+          <span>عميلة JMMY FIT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKS ═══ -->
+<section class="books" id="books">
+  <div class="reveal">
+    <div class="section-tag">
+      <div class="tag-line"></div>
+      <span class="tag-text">المحتوى التعليمي</span>
+    </div>
+    <h2 class="section-title">
+      الكتب<br><span class="gold">الإلكترونية</span>
+    </h2>
+    <div class="gold-rule"></div>
+  </div>
+
+  <div class="books-grid">
+    <div class="book-card reveal">
+      <div class="book-cover book-cover-1">📗</div>
+      <div class="book-info">
+        <h3>كتاب الوصفات الصحية</h3>
+        <p>أكثر من ٥٠ وصفة صحية ولذيذة مناسبة لرحلة التحول — سهلة التحضير ومناسبة لكل الأهداف</p>
+        <div class="book-price-row">
+          <span class="book-price-old">500 ج.م</span>
+          <span class="book-price-new">199 ج.م</span>
+        </div>
+        <a href="#cta" class="btn-gold" style="padding:11px 28px;font-size:13px;">اشتري الآن</a>
+      </div>
+    </div>
+
+    <div class="book-card reveal">
+      <div class="book-cover book-cover-2">📘</div>
+      <div class="book-info">
+        <h3>كتاب السعرات الحرارية</h3>
+        <p>دليلك الشامل لحساب السعرات وبناء خطتك الغذائية بنفسك بسهولة واحترافية كاملة</p>
+        <div class="book-price-row">
+          <span class="book-price-old">500 ج.م</span>
+          <span class="book-price-new">199 ج.م</span>
+        </div>
+        <a href="#cta" class="btn-gold" style="padding:11px 28px;font-size:13px;">اشتري الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section" id="cta">
+  <div class="cta-eyebrow">
+    <span class="cta-eyebrow-text">ابدأ رحلتك</span>
+  </div>
+  <h2 class="cta-title">
+    التحول الذي<br><span class="gold">تستحقه</span><br>بدأ هنا
+  </h2>
+  <p class="cta-sub">
+    خطوة واحدة تفصلك عن الجسم الذي دائماً حلمت به
+  </p>
+  <div class="cta-btns">
+    <a href="https://wa.me/20xxxxxxxxxx" class="wa-btn" target="_blank">
+      <span class="wa-icon">💬</span>
+      تواصل على واتساب
+    </a>
+    <a href="#programs" class="btn-gold">شوف البرامج</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#" class="footer-logo">JMMY<span class="fa">.</span>FIT</a>
+      <p class="footer-about">
+        منصة تدريب رياضي متخصصة مع كوتش أحمد جمال — برامج علمية مخصصة لكل عميلة
+        لتحقيق أهدافها بأسرع وقت وبأعلى كفاءة.
+      </p>
+      <div class="footer-socials">
+        <a class="footer-s" href="#" target="_blank">📸</a>
+        <a class="footer-s" href="#" target="_blank">🎬</a>
+        <a class="footer-s" href="#" target="_blank">💬</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">الموقع</div>
+      <ul class="footer-links">
+        <li><a href="#about">أحمد جمال</a></li>
+        <li><a href="#programs">البرامج</a></li>
+        <li><a href="#results">النتائج</a></li>
+        <li><a href="#testimonials">آراء العملاء</a></li>
+        <li><a href="#books">الكتب</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">تواصل</div>
+      <ul class="footer-links">
+        <li><a href="#">@jmmyfit</a></li>
+        <li><a href="#">واتساب مباشر</a></li>
+        <li><a href="#">سياسة الاسترداد</a></li>
+        <li><a href="#">شروط الخدمة</a></li>
+        <li><a href="#">معلومات التواصل</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© ٢٠٢٦ JMMY FIT — كوتش أحمد جمال. جميع الحقوق محفوظة.</span>
+    <span style="color:var(--gold-line);">Powered by Shopify</span>
+  </div>
+</footer>
+
+<!-- ═══ JS ═══ -->
+<script>
+/* NAV */
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* CUSTOM CURSOR */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+if(cur && ring){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx+'px'; cur.style.top = my+'px';
+  });
+  function animateRing(){
+    rx += (mx - rx) * 0.15;
+    ry += (my - ry) * 0.15;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cur.style.width = '6px'; cur.style.height = '6px';
+      ring.style.width = '50px'; ring.style.height = '50px';
+      ring.style.borderColor = 'rgba(201,168,76,.6)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cur.style.width = '10px'; cur.style.height = '10px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.borderColor = 'rgba(201,168,76,.25)';
+    });
+  });
+}
+
+/* REVEAL ON SCROLL */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('on'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* MOBILE MENU */
+function toggleMenu(){
+  const links = document.querySelector('.nav-links');
+  const open = links.style.display === 'flex';
+  if(!open){
+    links.style.cssText = `
+      display:flex;flex-direction:column;position:absolute;
+      top:70px;right:0;left:0;
+      background:rgba(6,6,6,.97);
+      padding:24px;gap:20px;
+      border-bottom:1px solid rgba(201,168,76,.2);
+      backdrop-filter:blur(20px);
+    `;
+  } else {
+    links.style.display = 'none';
+  }
+}
+
+/* COUNTER ANIMATION */
+function animateNum(el){
+  const raw = el.innerText;
+  const num = parseFloat(raw.replace(/[^\d.]/g,''));
+  const suf = raw.replace(/[\d.]/g,'');
+  let cur = 0;
+  const step = num / 55;
+  const t = setInterval(() => {
+    cur += step;
+    if(cur >= num){ cur = num; clearInterval(t); }
+    el.innerText = Math.round(cur) + suf;
+  }, 18);
+}
+const numObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.fc-num,.stat-num').forEach(animateNum);
+      numObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.6 });
+document.querySelectorAll('.hero-right,.hero-stats-row').forEach(el => numObs.observe(el));
+</script>
+</body>
+</html>
